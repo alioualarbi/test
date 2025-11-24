@@ -1,0 +1,28 @@
+name: Deploy EKS Namespace
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: 
+          aws-secret-access-key: 
+          aws-region: us-east-1
+
+      - name: Update Kubeconfig
+        run: |
+          aws eks update-kubeconfig --name my-cluster --region us-east-1
+
+      - name: Create Namespace
+        run: |
+          kubectl create namespace devops --dry-run=client -o yaml | kubectl apply -f -
